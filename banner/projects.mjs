@@ -5,11 +5,13 @@
 // Each card is one SVG: facts on the left, and on the right a small picture that is generated
 // from a seeded random number generator and animated with SMIL (GitHub shows SVGs in <img>
 // without scripts, so nothing but plain <animate>/<set> is used).
+//   WHOAMI         the dripping pixel title and a module being run against a local lab
 //   Unchained      a lookup fanning out through plugins into a relationship graph
 //   Reforestation  a map of 30 m cells coloured by score, with the best cells outlined as zones
 //   Knowly         a dark tree of knowledge where nodes light up
 // The pictures are illustrations of how each project works, not screenshots, and they contain
-// no real data (the lookup uses the reserved example.com and a documentation IP address).
+// no real data (the lookup uses the reserved example.com and a documentation IP address, the
+// scan runs against 127.0.0.1).
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
@@ -63,6 +65,62 @@ function card({ name, status, tagline, facts, stack, art, desc }) {
 <g transform="translate(${AX} ${AY})" font-family="${FONT}"><clipPath id="clip"><rect width="${AW}" height="${AH}" rx="8"/></clipPath><g clip-path="url(#clip)">${art}</g></g>
 </svg>
 `;
+}
+
+// ---- WHOAMI: the dripping pixel title, then a module run against a local lab ---------------------
+const gray = (v) => { const h = Math.round(v).toString(16).padStart(2, '0'); return `#${h}${h}${h}`; };
+function artWhoami() {
+  const FONT_PX = {
+    W: ['##...##', '##...##', '##.#.##', '##.#.##', '#######', '###.###', '##...##'],
+    H: ['##...##', '##...##', '##...##', '#######', '##...##', '##...##', '##...##'],
+    O: ['.#####.', '##...##', '##...##', '##...##', '##...##', '##...##', '.#####.'],
+    A: ['.#####.', '##...##', '##...##', '#######', '##...##', '##...##', '##...##'],
+    M: ['##...##', '###.###', '#######', '##.#.##', '##...##', '##...##', '##...##'],
+    I: ['######', '..##..', '..##..', '..##..', '..##..', '..##..', '######'],
+  };
+  const pix = []; let pw = 0;
+  for (const ch of 'WHOAMI') { const g = FONT_PX[ch]; g.forEach((row, y) => [...row].forEach((c, x) => { if (c === '#') pix.push([pw + x, y]); })); pw += g[0].length + 1; }
+  pw -= 1;
+  const set = new Set(pix.map(([x, y]) => `${x},${y}`)), has = (x, y) => set.has(`${x},${y}`);
+  const P = 5, ox = (AW - pw * P) / 2, oy = 16, r = rng(1337), noise = Array.from({ length: pw }, () => r());
+  let s = '';
+  for (const [px, py] of pix) s += `<rect x="${f(ox + px * P + 1.5)}" y="${f(oy + py * P + 1.5)}" width="${P}" height="${P}" fill="#1e1e1e"/>`; // shadow
+  for (const [px, py] of pix) { // letters fill in from the top, column by column
+    let v = 235 - (py / 6) * 85;
+    if (!has(px, py - 1)) v = Math.min(255, v + 20);
+    const at = 0.15 + py * 0.07 + noise[px] * 0.4;
+    s += `<rect x="${f(ox + px * P)}" y="${f(oy + py * P)}" width="${P}" height="${P}" fill="#ffffff" opacity="0"><set attributeName="opacity" to="1" begin="${f(at)}s"/><animate attributeName="fill" to="${gray(v)}" dur="0.35s" begin="${f(at)}s" fill="freeze"/></rect>`;
+  }
+  // drips run down from the lower edges of the letters, some keep dropping
+  for (const [px, py] of pix) {
+    if (has(px, py + 1) || r() > 0.45) continue;
+    let free = 0; for (let y = py + 1; !has(px, y) && y < 12; y++) free++;
+    if (free < 2) continue;
+    const L = Math.min(free * P, (2 + Math.floor(r() * 7)) * P * 0.6), x = f(ox + px * P + (r() < 0.5 ? 0 : P / 2)), y = f(oy + (py + 1) * P);
+    const t0 = f(1 + r() * 2), dur = f(1.5 + r() * 3);
+    s += `<rect x="${x}" y="${y}" width="${P / 2}" height="0" fill="#8a8a8a"><animate attributeName="height" from="0" to="${f(L)}" dur="${dur}s" begin="${t0}s" fill="freeze"/></rect>`;
+    if (L > 10 && r() < 0.6) {
+      const period = f(2.5 + r() * 4);
+      s += `<rect x="${x}" y="${f(y + L)}" width="${P / 2}" height="${P / 2}" fill="#b0b0b0" opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.18;0.25;1" dur="${period}s" begin="${f(t0 + dur)}s" repeatCount="indefinite"/><animate attributeName="y" values="${f(y + L)};${f(y + L + 26)};${f(y + L + 26)}" keyTimes="0;0.25;1" dur="${period}s" begin="${f(t0 + dur)}s" repeatCount="indefinite"/></rect>`;
+    }
+  }
+  s += reveal(text('─────  ♠  CONSOLE v1.0  ♠  ─────', AW / 2, 92, { size: 10, fill: DIM, anchor: 'middle' }), 1.2);
+  const lines = [
+    [['whoami >', MID], [' use auxiliary/scanner/tcp_banner', TEXT]],
+    [['whoami >', MID], [' set RHOST 127.0.0.1', TEXT]],
+    [['whoami >', MID], [' run', TEXT]],
+    [['[*]', DIM], [' 127.0.0.1: 5 ports, timeout 1.0s', DIM]],
+    [['[+]', FG], [' 22/tcp open   SSH-2.0-OpenSSH', TEXT]],
+  ];
+  let y = 120;
+  lines.forEach((parts, i) => {
+    let x = 14, m = '';
+    for (const [t, c] of parts) { m += text(t, x, y, { size: 10, fill: c }); x += t.length * 10 * CWF; }
+    s += reveal(m, 1.8 + i * 0.45);
+    y += 16;
+  });
+  s += reveal(text('whoami >', 14, y, { size: 10, fill: MID }) + `<rect x="${f(14 + 9 * 10 * CWF)}" y="${y - 9}" width="6" height="11" fill="${FG}"><animate attributeName="opacity" values="0.9;0" calcMode="discrete" dur="1.1s" repeatCount="indefinite"/></rect>`, 1.8 + lines.length * 0.45);
+  return s;
 }
 
 // ---- Unchained: one lookup fanning out into a graph ----------------------------------------------
@@ -177,7 +235,7 @@ function artKnowly() {
 }
 
 // ---- the cards: texts live in projects.json (edit them there), pictures are drawn above -----------------
-const ART = { unchained: artUnchained, reforestation: artReforestation, knowly: artKnowly };
+const ART = { whoami: artWhoami, unchained: artUnchained, reforestation: artReforestation, knowly: artKnowly };
 const CARDS = JSON.parse(readFileSync(new URL('./projects.json', import.meta.url), 'utf8'));
 
 mkdirSync('assets', { recursive: true });

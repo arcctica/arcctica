@@ -12,12 +12,11 @@ import { dirname } from 'node:path';
 const OUT = 'assets/console.svg';
 
 const SKILLS = [
-  ['languages', ['Python', 'TypeScript', 'JavaScript', 'SQL', 'HTML/CSS']],
+  ['languages', ['Python', 'Rust', 'C++', 'JavaScript', 'HTML/CSS']],
   ['web', ['React', 'Next.js', 'Node.js', 'FastAPI', 'Tailwind CSS', 'Prisma', 'MapLibre']],
-  ['data', ['PostgreSQL/PostGIS', 'SQLite', 'Google Earth Engine']],
-  ['security', ['OSINT', 'WHOIS/DNS', 'certificate transparency', 'auth (scrypt, TOTP, CSRF)']],
-  ['science', ['Mathematics', 'Physics', 'numerical simulation']],
-  ['tools', ['Git', 'LaTeX', 'c[_] coffee']],
+  ['cybersecurity', ['OSINT', 'pentest', 'reverse engineering']],
+  ['science', ['Mathematics']],
+  ['tools', ['Git', 'LaTeX', 'IDA Pro', 'Neovim & VS Code', 'c[_] coffee']],
 ];
 
 // ---- look ---------------------------------------------------------------------------------------
@@ -25,7 +24,7 @@ const W = 680, PAD = 22, LH = 20, TOP = 34;
 const FONT = "'JetBrains Mono','Cascadia Mono','Fira Code',Consolas,Menlo,'Courier New',monospace";
 const FS = 13, CW = 7.8;                       // font size; advance per character (forced with textLength)
 const BG = '#0d0d0d', FG = '#e8e8e8', DIM = '#8a8a8a', LINE = '#30363d';
-const LABEL_W = 12;                            // characters reserved for the skill group name
+const LABEL_W = 15;                            // characters reserved for the skill group name
 const MAX_CHARS = Math.floor((W - 2 * PAD) / CW);
 
 const f = (n) => Number(n.toFixed(2));

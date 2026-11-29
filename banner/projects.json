@@ -1,5 +1,21 @@
 [
   {
+    "file": "whoami",
+    "name": "WHOAMI",
+    "status": "in development · not public yet",
+    "tagline": "a Metasploit-style console of my own, in development",
+    "facts": [
+      "Truecolor terminal engine in pure Python: screen buffer, key input, 30 fps",
+      "Intro: red katakana rain, a 3D ace of spades ray-cast with NumPy, a glitch cut",
+      "Modules are .py files with options and run(ctx), run in a thread with live output"
+    ],
+    "stack": [
+      "Python",
+      "NumPy",
+      "ANSI truecolor"
+    ]
+  },
+  {
     "file": "unchained",
     "name": "Unchained",
     "status": "early prototype · ~25k lines · not public yet",
