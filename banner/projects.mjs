@@ -46,7 +46,7 @@ function card({ name, status, tagline, facts, stack, art, desc }) {
   let g = '';
   g += text(`● ${status}`, X0, 40, { size: 11, fill: DIM });
   g += text(name, X0, 74, { size: 24, fill: FG, weight: 'bold' });
-  g += text(tagline, X0, 97, { size: 13, fill: MID });
+  if (tagline) g += text(tagline, X0, 97, { size: 13, fill: MID });
   let y = 128;
   for (const fact of facts)
     for (const [i, line] of wrap(fact, 58).entries()) { g += text((i === 0 ? '› ' : '  ') + line, X0, y, { size: 12, fill: TEXT }); y += 17; }
@@ -57,7 +57,7 @@ function card({ name, status, tagline, facts, stack, art, desc }) {
     x += w + 7;
   }
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t d">
-<title id="t">${esc(name)}: ${esc(tagline)}</title>
+<title id="t">${esc(name)}${tagline ? `: ${esc(tagline)}` : ''}</title>
 <desc id="d">${esc(desc)}</desc>
 <rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" rx="10" fill="${BG}" stroke="${LINE}"/>
 <g font-family="${FONT}">${g}</g>
@@ -240,7 +240,7 @@ const CARDS = JSON.parse(readFileSync(new URL('./projects.json', import.meta.url
 
 mkdirSync('assets', { recursive: true });
 for (const c of CARDS) {
-  const desc = `${c.name}: ${c.tagline}. ${c.facts.join('. ')}. Status: ${c.status}.`;
+  const desc = [c.name + (c.tagline ? `: ${c.tagline}` : ''), ...c.facts, `Status: ${c.status}`].join('. ') + '.';
   const svg = card({ ...c, desc, art: ART[c.file]() });
   writeFileSync(`assets/project-${c.file}.svg`, svg);
   console.log(`wrote assets/project-${c.file}.svg (${(svg.length / 1024).toFixed(1)} KB)`);

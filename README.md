@@ -24,7 +24,7 @@
 ## 🔭 What I'm building
 
 <p align="center">
-  <img src="assets/project-whoami.svg" alt="WHOAMI: a Metasploit-style console of my own, in development. Not public yet. Python, NumPy, ANSI truecolor." width="100%">
+  <img src="assets/project-whoami.svg" alt="WHOAMI: in development." width="100%">
 </p>
 
 <p align="center">
