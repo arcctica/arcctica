@@ -4,16 +4,6 @@
 
 <h1 align="center">Hi, I'm Arctica 👋</h1>
 
-<p align="center">
-  Into computer science, mathematics and <b>cybersecurity</b>.<br>
-  Long-term: AI-cybersec research, red team leader or a company of my own.
-</p>
-
-<p align="center">
-  <sub>The banner isn't a picture I found — it's computed. Every pixel is a light ray integrated through
-  Schwarzschild spacetime (<code>d²u/dφ² = −u + 3u²</code>), bent around the hole, Doppler-shifted by the disk's rotation.
-  <a href="banner/blackhole.mjs">Source, ~400 lines of dependency-free JS.</a></sub>
-</p>
 
 <p align="center">
   <img src="assets/console.svg" alt="A console listing my technical skills: languages (Python, Rust, C++, JavaScript, HTML/CSS), web, cybersecurity (OSINT, pentest, reverse engineering), mathematics and tools (Git, LaTeX, IDA Pro, Neovim and VS Code)" width="680">
