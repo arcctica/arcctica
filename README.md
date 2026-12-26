@@ -21,18 +21,6 @@
   <img src="assets/project-unchained.svg" alt="Unchained: OSINT and attack-surface reconnaissance. Early prototype, not public yet. TypeScript, Next.js, React, Prisma, SQLite." width="100%">
 </p>
 
-<p align="center">
-  <img src="assets/project-reforestation.svg" alt="Reforestation Planning Map: where to plant trees after fires and hurricanes. Working prototype, not public yet. Python, FastAPI, PostGIS, Earth Engine, React, MapLibre." width="100%">
-</p>
-
-<details>
-<summary>How the Reforestation map scores a cell</summary>
-
-<p align="center">
-  <img src="assets/reforestation.svg" alt="Pipeline diagram: six factors (burn severity, canopy loss, time since event, seed-source distance, slope, roads) score every 30 m cell; cells are grouped into planting zones that are served to a FastAPI and MapLibre map" width="100%">
-</p>
-
-</details>
 
 <p align="center">
   <img src="assets/project-knowly.svg" alt="Knowly: a personal map of everything I want to learn. In development, not public yet. TypeScript, Next.js, React, Tailwind CSS, Radix UI." width="100%">
